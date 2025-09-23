@@ -4,9 +4,8 @@ import { query } from '../config/db.js';
 import {JWT_SECRET} from '../constants.js';
 
 export const register = async (req, res) => {
-  try {
+  try{
     const { name, email, password, age, weight, height } = req.body;
-
     if (!name || !email || !password) {
       return res.status(400).json({
         message: "Name, email, and password are required"

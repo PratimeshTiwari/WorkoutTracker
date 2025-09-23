@@ -1,7 +1,5 @@
-// src/controllers/health.controllers.js
 import { query } from "../config/db.js";
 
-// Calculate BMI
 export const calculateBMI = async (req, res) => {
   try {
     const userId = req.user.id;
@@ -26,11 +24,9 @@ export const calculateBMI = async (req, res) => {
       });
     }
 
-    // BMI = weight(kg) / (height(m))^2
     const heightInMeters = height / 100; // convert cm to meters
     const bmi = parseFloat((weight / (heightInMeters * heightInMeters)).toFixed(2));
 
-    // BMI Categories
     let category, healthRisk, recommendation;
     
     if (bmi < 18.5) {
@@ -80,7 +76,6 @@ export const calculateBMI = async (req, res) => {
   }
 };
 
-// Calculate daily calorie needs
 export const calculateCalories = async (req, res) => {
   try {
     const userId = req.user.id;
@@ -114,7 +109,6 @@ export const calculateCalories = async (req, res) => {
       bmr = 447.593 + (9.247 * weight) + (3.098 * height) - (4.330 * age);
     }
 
-    // Activity multipliers
     const activityMultipliers = {
       sedentary: 1.2,        // Little or no exercise
       light: 1.375,          // Light exercise 1-3 days/week
@@ -126,7 +120,6 @@ export const calculateCalories = async (req, res) => {
     const multiplier = activityMultipliers[activityLevel] || 1.55;
     const dailyCalories = Math.round(bmr * multiplier);
 
-    // Calculate calories for different goals
     const calorieGoals = {
       maintenance: dailyCalories,
       mildWeightLoss: Math.round(dailyCalories * 0.9),      // 10% deficit
@@ -164,7 +157,6 @@ export const calculateCalories = async (req, res) => {
   }
 };
 
-// Calculate calories burned per workout
 export const calculateWorkoutCalories = async (req, res) => {
   try {
     const userId = req.user.id;
@@ -176,7 +168,6 @@ export const calculateWorkoutCalories = async (req, res) => {
       });
     }
 
-    // Get user weight
     const users = await query(
       "SELECT weight FROM users WHERE id = ?",
       [userId]
