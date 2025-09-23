@@ -57,14 +57,15 @@ export const getSingleWorkout = async (req, res) => {
 export const addWorkout = async (req, res) => {
   try {
     const { workout, duration } = req.body;
+    // const { workout } = req.body;
     const userId = req.user.id;
     
     // Validate
-    if (!workout || !duration) {
-      return res.status(400).json({
-        message: "Workout type and duration are required"
-      });
-    }
+    // if (!workout || !duration) {
+    //   return res.status(400).json({
+    //     message: "Workout type and duration are required"
+    //   });
+    // }
     
     // const validWorkouts = ['HIPS_', 'RUNNING', 'JOGGING'];
     // if (!validWorkouts.includes(workout.toUpperCase())) {
@@ -75,16 +76,21 @@ export const addWorkout = async (req, res) => {
     
     const result = await query(
       "INSERT INTO workouts (workout, duration, user_id) VALUES (?, ?, ?)",
-      [workout.toUpperCase(), duration, userId]
+      [workout, duration, userId]
     );
+
+    // const result = await query(
+    //   "INSERT INTO workouts (workout, user_id) VALUES (?,?)",
+    //   [workout, userId]
+    // );
     
     res.status(201).json({
       message: "Workout added successfully",
       data: {
-        id: result.insertId,
-        workout: workout.toUpperCase(),
-        duration,
+        workout : workout,
+        // workout: workout.toUpperCase(),
         user_id: userId,
+        duration : duration,
         is_active: true,
         createdAt: new Date(),
         updatedAt: new Date()

@@ -1,7 +1,8 @@
 import express from 'express';
 import {workoutRoutes} from './routes/workouts.js';
 import {userRoutes} from './routes/users.js';
-import { sessionRoutes } from './routes/sessions.js';
+import {sessionRoutes} from './routes/sessions.js';
+import {healthRoutes} from './routes/health.js';
 import cors from 'cors';
 const app = express();
 
@@ -28,6 +29,6 @@ app.get('/test',(req,res)=>{
 app.use('/api/workouts',workoutRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/sessions',sessionRoutes); 
-
+app.use('/api/health', healthRoutes);
 
 export default app;
