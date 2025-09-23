@@ -1,9 +1,16 @@
 import express from 'express';
 import {workoutRoutes} from './routes/workouts.js';
 import {userRoutes} from './routes/users.js';
+import { sessionRoutes } from './routes/sessions.js';
+import cors from 'cors';
 const app = express();
 
 app.use(express.json());
+
+app.use(cors({
+    origin:'*',
+}));
+
 app.get('/test',(req,res)=>{
     console.log("FAA")
     res.status(201).json({
@@ -20,6 +27,7 @@ app.get('/test',(req,res)=>{
 
 app.use('/api/workouts',workoutRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/sessions',sessionRoutes); 
 
 
 export default app;

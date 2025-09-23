@@ -66,12 +66,12 @@ export const addWorkout = async (req, res) => {
       });
     }
     
-    const validWorkouts = ['SWIMMING', 'RUNNING', 'JOGGING'];
-    if (!validWorkouts.includes(workout.toUpperCase())) {
-      return res.status(400).json({
-        message: "Invalid workout type. Must be SWIMMING, RUNNING, or JOGGING"
-      });
-    }
+    // const validWorkouts = ['HIPS_', 'RUNNING', 'JOGGING'];
+    // if (!validWorkouts.includes(workout.toUpperCase())) {
+    //   return res.status(400).json({
+    //     message: "Invalid workout type"
+    //   });
+    // }
     
     const result = await query(
       "INSERT INTO workouts (workout, duration, user_id) VALUES (?, ?, ?)",
