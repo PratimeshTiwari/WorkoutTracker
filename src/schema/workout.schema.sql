@@ -11,3 +11,18 @@ CREATE TABLE IF NOT EXISTS workouts (
     user_id INT NOT NULL,
     CONSTRAINT fk_workout_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
+
+
+ALTER TABLE workouts 
+MODIFY COLUMN workout ENUM(
+    'HIP_ROTATION', 
+    'PUNCHES', 
+    'SQUATS', 
+    'CRUNCHES', 
+    'JUMPING', 
+    'BURBEES_AND_JUMP', 
+    'PUSHUP', 
+    'T_PLANK', 
+    'SPLIT_JUMP', 
+    'JUMPING_JACK'
+) NOT NULL;
